@@ -4,8 +4,11 @@
 // JavaScript still see the page content. React replaces that content on mount, visitors notice nothing.
 import fs from 'node:fs';
 import path from 'node:path';
+import { execSync } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
+import { checkDist } from './seo-check.mjs';
 
-const root = path.resolve(new URL('.', import.meta.url).pathname, '..');
+const root = path.resolve(fileURLToPath(new URL('.', import.meta.url)), '..'); // fileURLToPath: funguje aj na Windows
 const seo = JSON.parse(fs.readFileSync(path.join(root, 'src/seo-routes.json'), 'utf8'));
 const distIndex = path.join(root, 'dist/index.html');
 if (!fs.existsSync(distIndex)) { console.error('dist/index.html missing – run vite build first'); process.exit(1); }
@@ -48,3 +51,25 @@ for (const route of seo.routes) {
   written++;
 }
 console.log(`[postbuild] wrote ${written} route pages (prerender snapshots: ${fs.existsSync(path.join(root, 'prerender')) ? fs.readdirSync(path.join(root, 'prerender')).filter(f => f.endsWith('.html')).length : 0})`);
+
+// sitemap.xml – len indexované trasy, lastmod = dátum posledného commitu
+let lastmod;
+try { lastmod = execSync('git log -1 --format=%cs', { encoding: 'utf8' }).trim(); } catch { lastmod = new Date().toISOString().slice(0, 10); }
+const indexed = seo.routes.filter((r) => !r.noindex);
+fs.writeFileSync(path.join(root, 'dist/sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${indexed.map((r) => `  <url><loc>${seo.site}${r.path}</loc><lastmod>${lastmod}</lastmod><changefreq>${r.path === '/' ? 'weekly' : 'monthly'}</changefreq><priority>${r.path === '/' ? '1.0' : '0.8'}</priority></url>`).join('\n')}
+</urlset>
+`);
+
+// noindex trasy (admin, rezervačný formulár) bez obsahu – kontroluje sa len meta robots
+for (const r of seo.routes.filter((x) => x.noindex)) {
+  const h = fs.readFileSync(path.join(root, 'dist', r.path.slice(1), 'index.html'), 'utf8');
+  if (!/<meta name="robots" content="noindex/.test(h)) { console.error(`[postbuild] ${r.path}: chýba noindex`); process.exit(1); }
+}
+
+// SEO/GEO kontrola podľa okprofiokna.sk – build padne, keď nesedí title/description/H1/canonical/og/JSON-LD/robots/sitemap/llms.txt
+checkDist(path.join(root, 'dist'), {
+  siteUrl: seo.site,
+  pages: indexed.map((r) => [r.path, r.path === '/' ? 'index.html' : `${r.path.slice(1)}/index.html`]),
+});

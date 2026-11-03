@@ -250,10 +250,10 @@ export default function Rooms() {
       <div className="max-w-7xl mx-auto px-6">
         <div className="text-center mb-16">
           <p className="section-label mb-4 reveal">Izby</p>
-          <h2 className="section-title mb-4 reveal reveal-delay-1">
+          <h1 className="section-title mb-4 reveal reveal-delay-1">
             Tri pohodlné izby<br />
             <span className="text-gradient">pre váš pokojný odpočinok</span>
-          </h2>
+          </h1>
           <p className="section-subtitle max-w-2xl mx-auto reveal reveal-delay-2">
             Vila disponuje tromi spálňami s celkovou kapacitou 9 lôžok. Každá izba má vlastnú
             kúpeľňu a toaletu. Prenajímate si celý objekt naraz.

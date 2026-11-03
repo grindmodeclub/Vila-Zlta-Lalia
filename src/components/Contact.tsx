@@ -49,10 +49,10 @@ export default function Contact() {
       <div className="max-w-7xl mx-auto px-6">
         <div className="text-center mb-16">
           <p className="section-label mb-4 reveal">Kontakt</p>
-          <h2 className="section-title mb-4 reveal reveal-delay-1">
+          <h1 className="section-title mb-4 reveal reveal-delay-1">
             Radi vám<br />
             <span className="text-gradient">odpovieme</span>
-          </h2>
+          </h1>
           <p className="section-subtitle max-w-xl mx-auto reveal reveal-delay-2">
             Máte otázky k rezervácii alebo k vybaveniu vily? Napíšte nám.
             Snažíme sa odpovedať v čo najkratšom čase.

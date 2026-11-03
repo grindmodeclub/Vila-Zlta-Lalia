@@ -60,10 +60,10 @@ export default function Rules() {
       <div className="max-w-7xl mx-auto px-6">
         <div className="text-center mb-16">
           <p className="section-label mb-4 reveal">Prevádzkové informácie</p>
-          <h2 className="section-title mb-4 reveal reveal-delay-1">
+          <h1 className="section-title mb-4 reveal reveal-delay-1">
             Podmienky pobytu<br />
             <span className="text-gradient">a dôležité informácie</span>
-          </h2>
+          </h1>
           <p className="section-subtitle max-w-xl mx-auto reveal reveal-delay-2">
             Pred rezerváciou si prosím prečítajte podmienky pobytu, check-in časy
             a pravidlá ubytovacieho zariadenia.

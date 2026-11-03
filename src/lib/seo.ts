@@ -16,5 +16,5 @@ export function applySeo(pathname: string) {
   set('meta[property="og:description"]', 'content', route.description || seo.name);
   set('meta[property="og:url"]', 'content', url);
   set('link[rel="canonical"]', 'href', url);
-  set('meta[name="robots"]', 'content', (route as { noindex?: boolean }).noindex ? 'noindex, nofollow' : 'index, follow');
+  set('meta[name="robots"]', 'content', (route as { noindex?: boolean }).noindex ? 'noindex, nofollow' : 'index, follow, max-image-preview:large, max-snippet:-1');
 }
