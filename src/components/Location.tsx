@@ -67,10 +67,10 @@ export default function Location() {
       <div className="max-w-7xl mx-auto px-6">
         <div className="text-center mb-16">
           <p className="section-label mb-4 reveal">Lokalita</p>
-          <h2 className="section-title mb-4 reveal reveal-delay-1">
+          <h1 className="section-title mb-4 reveal reveal-delay-1">
             Oščadnica —<br />
             <span className="text-gradient">srdce Kysúc a Veľkej Račy</span>
-          </h2>
+          </h1>
           <p className="section-subtitle max-w-2xl mx-auto reveal reveal-delay-2">
             Vila sa nachádza v rekreačnej oblasti Oščadnice, pri lyžiarskom stredisku
             a turistických chodníkoch Kysuckých Beskýd. Región ponúka zážitky počas

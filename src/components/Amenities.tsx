@@ -91,10 +91,10 @@ export default function Amenities() {
       <div className="max-w-7xl mx-auto px-6">
         <div className="text-center mb-16">
           <p className="section-label mb-4 reveal">Vybavenie</p>
-          <h2 className="section-title mb-4 reveal reveal-delay-1">
+          <h1 className="section-title mb-4 reveal reveal-delay-1">
             Kompletné vybavenie<br />
             <span className="text-gradient">objektu a areálu</span>
-          </h2>
+          </h1>
           <p className="section-subtitle max-w-2xl mx-auto reveal reveal-delay-2">
             Vila je vybavená nadštandardne — od plnohodnotnej kuchyne cez wellness prvky
             až po detské vybavenie. Nemusíte si prinášať skoro nič.

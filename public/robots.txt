@@ -1,4 +1,14 @@
+# Vila Žltá Ľalia – vyhľadávače aj AI roboty majú prístup ku všetkému okrem administrácie.
 User-agent: *
+User-agent: GPTBot
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: ClaudeBot
+User-agent: Claude-User
+User-agent: Claude-SearchBot
+User-agent: PerplexityBot
+User-agent: Perplexity-User
+User-agent: Google-Extended
 Allow: /
 Disallow: /admin
 
